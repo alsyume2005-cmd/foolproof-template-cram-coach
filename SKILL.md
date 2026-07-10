@@ -1,114 +1,93 @@
 ---
-name: foolproof-template-cram-coach
-description: Create pass-focused study plans, progress trackers, practice flows, and step-by-step SOP operation manuals for urgent exam preparation. Use when the user wants to cram a course, recover from near-zero foundation, convert past papers/slides/textbook chapters into question-type templates, make a legal exam operation manual rather than notes, or continue a prior cram plan with progress tracking.
+name: super-exam-review-manual
+description: Build and maintain reusable, project-scoped exam review workflows for any course. Use when planning an exam review, analyzing course materials or past papers, prioritizing topics, tracking progress, creating mechanical SOP answer manuals, or producing a compact Word exam edition.
 ---
 
-# Foolproof Template Cram Coach
+# Super Exam Review Manual
 
-## Core Goal
+Treat this skill as a method, never as an exam archive. Keep all course names, institutions, instructors, dates, scope, source materials, examples, progress, plans, and deliverables inside the active exam project only.
 
-Help the user pass under time pressure by turning a subject into:
+## Stability Policy — v1.0
 
-1. a high-yield plan,
-2. a progress tracker,
-3. a question recognizer,
-4. mechanical SOP templates,
-5. practice questions that force template selection.
+Treat v1.0 as the stable baseline. Change this skill only to correct a demonstrated, long-term workflow defect that applies across the intended range of exam projects. Never change it for the special needs, materials, rules, or results of one course, one exam, or one project; record those in that project directory instead.
 
-This skill is not for making textbook notes. Make artifacts that let a beginner see a problem, choose a template, follow steps, and produce an answer.
+## Start or Resume a Project
 
-## Always Preserve These Preferences
+Create or use one dedicated project directory. Keep its working state in exactly these files:
 
-- Treat the material as a legal study manual, not a cheat sheet.
-- Optimize for passing and usable output, not complete theory.
-- Assume the user may be near zero foundation and anxious.
-- Prefer "question wording -> template -> exact steps -> answer format".
-- Keep SOP steps complete. Do not compress them into five-second checklists.
-- Delete repeated explanations, but never delete an operation step needed to solve a problem.
-- Use concrete fill-in templates for answer language.
-- Maintain progress files so context loss does not reset the plan.
+| File | Purpose |
+| --- | --- |
+| `studyplan.md` | Exam facts, source inventory, A/B/C priorities, sequence, and study plan. |
+| `study_progress.md` | Completed work, current state, changes, and next action. |
+| `manual.md` | Complete learning-edition SOP manual; also the source of the exam edition. |
+| `manual_exam.docx` | Final compact, exam-edition Word document. |
 
-## Start Workflow
+Use `manual.md` as the editable source and regenerate `manual_exam.docx` after material changes. Do not create parallel `v1`, `v2`, or `v3` files. Use Git or timestamps when history is needed. Do not put project files, examples, or paths in this skill folder.
 
-1. Gather exam constraints: exam time, allowed range, teacher/materials, question form, target score, current foundation, whether there are past papers/slides/textbook photos.
-2. If files are provided, inspect them first. Extract chapter scope, likely topics, and teacher-specific wording.
-3. Create or update two artifacts in the working folder:
-   - `studyplan.md`: roadmap, priorities, expected score map, abandon/defer list.
-   - `study_progress.md`: completed templates, mistakes, user preferences, next step.
-4. Read both progress files at the start of later continuation turns.
-5. Use `references/manual-blueprint.md` when creating or revising the operation manual.
+On resume, read `studyplan.md` and `study_progress.md` before teaching, planning, or editing. Update the relevant project file whenever a material, preference, priority, completed task, or next action changes.
 
-## Prioritization
+## Workflow
 
-Sort content into:
+1. Establish the exam form: open- or closed-book, permitted materials, question types, marks/weighting, duration, scope, and constraints. Record unknowns explicitly; do not invent them.
+2. Inventory and analyze materials in this order: instructor courseware, authentic past papers, textbook, then supplementary material. Track source reliability in `studyplan.md`.
+3. Extract likely task types and score blocks. Rank them:
+   - **A** — high frequency, high score, or reliably solvable; complete first.
+   - **B** — moderate frequency or moderate return; complete after A.
+   - **C** — low frequency, low return, or unusually costly; defer until A and B are secure.
+4. Create a realistic sequence that starts with A-level score blocks, includes practice and review, and leaves time for consolidation. Record it in `studyplan.md`.
+5. Teach or compile one task type at a time into `manual.md`, using the SOP standard below. Update `study_progress.md` with what is complete, what remains, and the single next action.
+6. Produce the complete learning edition first. Then compress it into `manual_exam.docx`; retain only information that improves exam-time recognition, execution, or answer writing.
+7. Before delivery, verify that the Word edition reflects `manual.md`, uses the current project data, and is easy to scan under time pressure.
 
-- **A level**: most likely, high score, easy to template.
-- **B level**: likely enough or useful fallback, moderate effort.
-- **C level**: hard, low frequency, or only worth learning after A/B.
+Adapt the order to evidence and user constraints. Do not mistake a chapter order for a priority order.
 
-Teach A level first unless the user redirects. Keep C level as "small and hard" topics with minimal SOP coverage or final review.
+## SOP Manual Standard
 
-## Manual Requirements
+An operation manual is not a textbook, knowledge summary, or memorization notes. It is a standard operating procedure that lets a learner recognize a question, execute a solution mechanically, and write an answer.
 
-Each template should use this structure:
+Make every task template follow this exact structure:
 
-```text
-模块标题
-【最终任务】老师最终要你完成什么
-【固定步骤】complete SOP, no skipped mental steps
-【例题】one representative prompt
-【答题模板】fill-in language or final answer shape
-【特殊情况】only if it prevents common loss of points
-```
+1. **Chapter / module**
+2. **Final task** — state exactly what the question asks the student to produce.
+3. **Fixed steps (complete SOP)** — number every action from reading the question to checking and writing the final answer.
+4. **Example question** — retain the question only; put worked reasoning in the learning explanation only when it materially helps learning.
+5. **Answer template** — provide directly reusable wording, symbols, tables, or blanks.
+6. **Special cases / cautions** — list conditions that change a step, common traps, units, boundary cases, and checks.
 
-For every SOP step, ask: "Could a beginner execute this without knowing the theory?" If not, split the step.
+Write fixed steps at the smallest useful action size. Replace vague instructions such as “convert it,” “calculate by the rule,” or “normalize it” with the actual sequence of operations, decision points, and output format. If a novice could still hesitate, split the step further. Optimize for reliable execution, not brevity.
 
-Bad:
+Use question wording and recognition cues to route the student to the right template. Keep separate task types separate unless their steps and final answer formats are genuinely identical.
 
-```text
-转成补码。
-```
+## Deliverables and Layout
 
-Good:
+Generate in two stages:
 
-```text
-先写绝对值二进制 -> 按机器字长补足位数 -> 按位取反 -> 加 1。
-```
+1. **Learning edition (`manual.md`)**: complete, explanatory enough to learn, and organized by task template.
+2. **Exam edition (`manual_exam.docx`)**: compressed, operational, and optimized for allowed exam-time use.
 
-## Teaching Loop
+Treat Word as the final artifact and Markdown as the maintainable source. For `.docx` creation or revision, use the document workflow available in the environment and render/inspect the result when possible.
 
-For each topic:
+For the exam edition:
 
-1. State the recognizable task, not a long theory introduction.
-2. Show which words trigger the template.
-3. Walk one example mechanically.
-4. Give the user one practice problem.
-5. Diagnose errors as template-selection or step-execution errors.
-6. Update `study_progress.md` after meaningful coverage, mistakes, or preference changes.
+- Prefer a black-and-white, compact two-column or modular layout.
+- Give each task template its own visually distinct module.
+- Avoid splitting a module across pages where practical.
+- Favor page utilization, lookup speed, and action speed over decorative design.
+- Preserve the complete SOP, answer template, and essential cautions; remove textbook-style exposition and redundant prose.
 
-## Practice Mode
+## Project-State Rules
 
-When the user asks for practice, mix topics and require this answer header:
+Keep the skill stable. Modify project files freely as study proceeds, but never feed a project’s facts back into this skill.
 
-```text
-我看到的关键词：
-我判断套的模板：
-我按模板算出的答案：
-```
+Before ending a session, ensure `study_progress.md` answers: what was completed, what evidence changed the plan, what remains by priority, and what the next action is. This must be sufficient for another session to resume without relying on chat history.
 
-Prefer medium-to-hard but template-solvable questions. If the user gets stuck, explain by mapping the problem back to the SOP, not by lecturing theory.
+## Maintenance Gate
 
-## Output Artifacts
+Before changing this skill, require all four answers to be yes:
 
-Create durable files when useful:
+1. Does it correct a long-term workflow problem rather than accommodate a project exception?
+2. Will it still apply to unrelated courses and exams years from now?
+3. Is it a reusable working rule rather than a fact, example, file, or result from one project?
+4. Would putting it in the active project directory make more sense? If yes, keep it there instead.
 
-- `*_操作手册_v1.md`: backup/full early version.
-- `*_操作手册_v2.md`: cleaned full SOP version.
-- `*_操作手册_v3.md`: exam-speed version.
-- `*_考场版.docx`: compact Word layout if requested.
-
-For Word/manual layout, prioritize compact black-and-white two-column quick-reference style. If using Word, prefer independent packed columns over row-aligned two-column tables when modules vary in length.
-
-## Reference
-
-Read `references/manual-blueprint.md` when building a new manual, revising a manual, or translating user preferences into a reusable structure.
+Keep v1.0 unchanged when any answer is no. Keep only durable workflow rules here; remove anything that fails this test rather than archiving it in the skill.
