@@ -1,0 +1,4 @@
+interface:
+  display_name: "Foolproof Template Cram Coach"
+  short_description: "Build foolproof exam template manuals"
+  default_prompt: "Use $foolproof-template-cram-coach to make a pass-focused study plan and foolproof step-by-step operation manual for my upcoming exam."
